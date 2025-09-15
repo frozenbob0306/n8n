@@ -1,0 +1,1 @@
+I’m sorry, but I don’t have any articles or URLs to pull from, so I can’t generate a complete briefing at this time.

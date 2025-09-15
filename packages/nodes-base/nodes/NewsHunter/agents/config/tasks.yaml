@@ -1,0 +1,87 @@
+classification_task:
+  description: >
+    Read the RSS feed from the given URL and classify the articles based on the topic.
+    Use the read_feed_tool to get the list of articles from the feed.
+    For each article, determine if it is relevant to the topic of '{topic}'.
+    Output a list of URLs for the relevant articles.
+  expected_output: >
+    A list of URLs of the articles that are relevant to the topic.
+    Example:
+    [
+      "http://example.com/article-1",
+      "http://example.com/article-2"
+    ]
+  agent: classifier_agent
+  output_file: output/relevant_articles.json
+  tools:
+    - read_feed_tool
+
+summarization_task:
+  description: >
+    Take each of the URLs from the previous task and generate a summary for each article.
+
+    Use the scrape_tool to extract the full article content from the URL.
+
+    For each article found in the file, create:
+    1. **Headline Summary** (≤280 characters, tweet-style)
+       - Capture the absolute essence in social media format
+       - Focus on the most newsworthy element
+       - Include key numbers or impact metrics when relevant
+
+    2. **Executive Summary** (150–200 words, concise briefing)
+       - Perfect for busy professionals and news skimmers
+       - Include the main development and immediate implications
+       - Mention key players and basic context
+
+    3. **Comprehensive Summary** (500-700 words with full context)
+       - Provide full context and background information
+       - Include multiple perspectives and expert opinions
+       - Explain technical concepts for general audience
+       - Cover implications and future outlook
+
+    Maintain journalistic tone, objectivity, and readability throughout all summary levels.
+    Use metadata from the original articles to guide emphasis and level of detail.
+
+  expected_output: >
+    A structured markdown document containing multi-tier summaries with this format:
+
+    # News Summaries: {topic}
+
+    **Summary Report Overview**
+    - Total articles processed:
+    - Summary generation date:
+
+    ---
+
+    ## Article 1: [Original Headline]
+
+    **Source:**
+    **Date:**
+    **Original URL:**
+
+    ### 📱 Headline Summary (Tweet-length)
+    [280-character summary here...]
+
+    ### 📋 Executive Summary
+    [150-200 word professional briefing here...]
+
+    ### 📖 Comprehensive Summary
+    [300-500 word detailed summary with full context here...]
+
+    **Summary Quality Metrics:**
+    - Recommended audience:
+    - Key topics covered:
+    - Important statistics:
+    - Notable quotes:
+
+    ---
+
+    ## Article 2: [Next Article Headline] 
+
+    [Continue same format for all articles...]
+  agent: summarizer_agent
+  markdown: true
+  output_file: output/summary.md
+  create_directory: true
+  tools:
+    - scrape_tool
